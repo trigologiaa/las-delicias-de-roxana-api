@@ -15,9 +15,15 @@ API en NestJS con MikroORM y PostgreSQL.
 ```bash
 nvm use
 pnpm install
+cp .env.example .env
 docker compose up -d --wait db
+pnpm migration:up
 pnpm start:dev
 ```
+
+- Health check: <http://localhost:3000/v1/health>
+- Documentación: <http://localhost:3000/docs>
+- Las variables de entorno están documentadas en `.env.example` y la API las valida al arrancar.
 
 La API escucha en <http://localhost:3000>. Postgres queda en el puerto **5433** del host (`docker compose down` lo detiene; con `-v` además borra los datos).
 
