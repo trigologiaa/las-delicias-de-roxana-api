@@ -20,6 +20,12 @@
       "unsafeParameterDecoratorsEnabled": true
     }
   },
+  "markdown": {
+    "formatter": {
+      "lineWidth": 80,
+      "proseWrap": "always"
+    }
+  },
   "overrides": [
     {
       "includes": ["**"],
