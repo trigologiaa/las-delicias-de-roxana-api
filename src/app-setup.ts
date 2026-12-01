@@ -1,12 +1,20 @@
 import { INestApplication } from "@nestjs/common";
 import { OpenAPIObject, SwaggerModule } from "@nestjs/swagger";
-import { buildOpenApiDocument } from "./openapi-document";
+import { OpenApiDocumentFactory } from "./openapi-document";
 
-export function configureApp(application: INestApplication): void {
-  application.setGlobalPrefix("v1");
-  SwaggerModule.setup(
-    "docs",
-    application,
-    (): OpenAPIObject => buildOpenApiDocument(application),
-  );
+export class AppSetup {
+  private readonly documentFactory: OpenApiDocumentFactory;
+
+  public constructor(documentFactory: OpenApiDocumentFactory) {
+    this.documentFactory = documentFactory;
+  }
+
+  public apply(app: INestApplication): void {
+    app.setGlobalPrefix("v1");
+    SwaggerModule.setup(
+      "docs",
+      app,
+      (): OpenAPIObject => this.documentFactory.create(app),
+    );
+  }
 }

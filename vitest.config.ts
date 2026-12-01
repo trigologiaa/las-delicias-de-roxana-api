@@ -1,7 +1,7 @@
 import swc from "unplugin-swc";
-import { defineConfig } from "vitest/config";
+import { defineConfig, TestProjectInlineConfiguration } from "vitest/config";
 
-const database = {
+const database: NonNullable<TestProjectInlineConfiguration["test"]> = {
   fileParallelism: false,
   globalSetup: ["test/support/database.global-setup.ts"],
   setupFiles: ["test/support/env.setup.ts"],

@@ -1,5 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { createTestApp } from "../../../support/create-test-app";
+import { TestApp } from "../../../support/test-app";
+
+const DATABASE_MESSAGE: RegExp = /database/iu;
 
 describe("Database connection", (): void => {
   afterEach((): void => {
@@ -11,7 +13,8 @@ describe("Database connection", (): void => {
       "DATABASE_URL",
       "postgresql://delicias:delicias@localhost:1/delicias_test",
     );
-    const startup = createTestApp();
-    await expect(startup).rejects.toThrow(/database/i);
+    const startup: Promise<TestApp> = TestApp.start();
+
+    await expect(startup).rejects.toThrow(DATABASE_MESSAGE);
   });
 });

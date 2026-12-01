@@ -1,14 +1,14 @@
-import { existsSync } from "node:fs";
+import { INestApplication } from "@nestjs/common";
 import { NestFactory } from "@nestjs/core";
 import { AppModule } from "./app.module";
-import { configureApp } from "./app-setup";
+import { AppSetup } from "./app-setup";
+import { OpenApiDocumentFactory } from "./openapi-document";
+import { DotEnvFile } from "./shared/infrastructure/config/dot-env-file";
 import { Env } from "./shared/infrastructure/config/env";
 
-if (existsSync(".env")) {
-  process.loadEnvFile(".env");
-}
+new DotEnvFile(".env").load();
 
-const application = await NestFactory.create(AppModule);
-configureApp(application);
-application.enableShutdownHooks();
-await application.listen(application.get(Env).port);
+const app: INestApplication = await NestFactory.create(AppModule);
+new AppSetup(new OpenApiDocumentFactory()).apply(app);
+app.enableShutdownHooks();
+await app.listen(app.get(Env).port);

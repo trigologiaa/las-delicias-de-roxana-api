@@ -17,6 +17,7 @@
             }
           }
         },
+        "summary": "Report that the API is up",
         "tags": [
           "Health"
         ]

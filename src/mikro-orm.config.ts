@@ -1,8 +1,12 @@
-import { existsSync } from "node:fs";
-import { databaseOptions } from "./shared/infrastructure/database/database.options";
+import process from "node:process";
+import { Options } from "@mikro-orm/postgresql";
+import { DotEnvFile } from "./shared/infrastructure/config/dot-env-file";
+import { DatabaseOptionsFactory } from "./shared/infrastructure/database/database.options";
 
-if (existsSync(".env")) {
-  process.loadEnvFile(".env");
-}
+new DotEnvFile(".env").load();
 
-export default databaseOptions(process.env.DATABASE_URL);
+const options: Options = new DatabaseOptionsFactory().create(
+  process.env["DATABASE_URL"],
+);
+
+export default options;

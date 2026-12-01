@@ -1,7 +1,21 @@
-import { readFileSync } from "node:fs";
+import { readFile } from "node:fs/promises";
+import { z } from "zod";
 
-const PACKAGE_JSON: URL = new URL("../../../../package.json", import.meta.url);
+const manifest: z.ZodObject<{ version: z.ZodString }> = z.object({
+  version: z.string(),
+});
 
-export function readAppVersion(packageJson: URL = PACKAGE_JSON): string {
-  return JSON.parse(readFileSync(packageJson, "utf8")).version;
+export class AppVersionReader {
+  private readonly packageJson: URL;
+
+  public constructor(packageJson: URL) {
+    this.packageJson = packageJson;
+  }
+
+  public async read(): Promise<string> {
+    const content: unknown = JSON.parse(
+      await readFile(this.packageJson, "utf8"),
+    );
+    return manifest.parse(content).version;
+  }
 }

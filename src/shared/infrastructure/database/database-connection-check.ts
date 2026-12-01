@@ -1,5 +1,6 @@
 import { MikroORM } from "@mikro-orm/core";
 import { Injectable, OnModuleInit } from "@nestjs/common";
+import { DatabaseUnreachableError } from "./database-unreachable.error";
 
 @Injectable()
 export class DatabaseConnectionCheck implements OnModuleInit {
@@ -13,8 +14,10 @@ export class DatabaseConnectionCheck implements OnModuleInit {
     try {
       await this.orm.connect();
       await this.orm.em.getConnection().execute("SELECT 1");
-    } catch (cause) {
-      throw new Error("Cannot connect to the database", { cause });
+    } catch (error: unknown) {
+      throw new DatabaseUnreachableError("Cannot connect to the database", {
+        cause: error,
+      });
     }
   }
 }

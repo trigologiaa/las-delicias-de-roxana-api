@@ -1,8 +1,65 @@
+"use strict";
 const FRAMEWORKS = "node_modules/(@nestjs|@mikro-orm|express)/";
 
-/** @type {import('dependency-cruiser').IConfiguration} */
+/**
+@type {import('dependency-cruiser').IConfiguration}
+*/
 module.exports = {
   forbidden: [
+    {
+      from: {
+        orphan: true,
+        pathNot: "[.]d[.]ts$",
+      },
+      name: "no-orphans",
+      severity: "error",
+      to: {},
+    },
+    {
+      from: {},
+      name: "no-unresolvable",
+      severity: "error",
+      to: {
+        couldNotResolve: true,
+      },
+    },
+    {
+      from: {},
+      name: "no-undeclared-dependency",
+      severity: "error",
+      to: {
+        dependencyTypes: ["npm-no-pkg", "npm-unknown"],
+      },
+    },
+    {
+      from: {
+        path: "^src/",
+      },
+      name: "src-does-not-use-dev-dependencies",
+      severity: "error",
+      to: {
+        dependencyTypes: ["npm-dev"],
+        dependencyTypesNot: ["type-only"],
+      },
+    },
+    {
+      from: {
+        path: "^src/",
+      },
+      name: "src-does-not-import-tests",
+      severity: "error",
+      to: {
+        path: "^test/",
+      },
+    },
+    {
+      from: {},
+      name: "no-deprecated-dependency",
+      severity: "error",
+      to: {
+        dependencyTypes: ["deprecated"],
+      },
+    },
     {
       from: {},
       name: "no-circular",

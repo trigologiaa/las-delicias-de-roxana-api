@@ -1,5 +1,7 @@
+import process from "node:process";
 import { Global, Module } from "@nestjs/common";
-import { Env, validateEnv } from "./env";
+import { Env } from "./env";
+import { EnvValidator } from "./env.validator";
 
 @Global()
 @Module({
@@ -7,7 +9,7 @@ import { Env, validateEnv } from "./env";
   providers: [
     {
       provide: Env,
-      useFactory: (): Env => validateEnv(process.env),
+      useFactory: (): Env => new EnvValidator().validate(process.env),
     },
   ],
 })

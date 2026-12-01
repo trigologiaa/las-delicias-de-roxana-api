@@ -1,43 +1,42 @@
-import { INestApplication } from "@nestjs/common";
-import request from "supertest";
+import { Response } from "supertest";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { createTestApp } from "./support/create-test-app";
+import { TestApp } from "./support/test-app";
 
 describe("API documentation", (): void => {
-  let application: INestApplication;
+  let app: TestApp;
 
   beforeAll(async (): Promise<void> => {
-    application = await createTestApp();
+    app = await TestApp.start();
   });
 
   afterAll(async (): Promise<void> => {
-    await application?.close();
+    await app.close();
   });
 
   it("shows the OpenAPI documentation at /docs", async (): Promise<void> => {
-    const page = await request(application.getHttpServer()).get("/docs");
-    const contract = await request(application.getHttpServer()).get(
-      "/docs-json",
-    );
+    const page: Response = await app.get("/docs");
+    const contract: Response = await app.get("/docs-json");
+
     expect(page.status).toBe(200);
     expect(page.type).toBe("text/html");
-    expect(contract.body.paths).toHaveProperty(["/v1/health"]);
+    expect(contract.body).toHaveProperty(["paths", "/v1/health"]);
   });
 
   it("describes the body returned by the health check", async (): Promise<void> => {
-    const contract = await request(application.getHttpServer()).get(
-      "/docs-json",
-    );
-    expect(contract.body.components.schemas.HealthResponseDto).toMatchObject({
-      properties: {
-        status: {
-          type: "string",
-        },
-        version: {
-          type: "string",
+    const contract: Response = await app.get("/docs-json");
+
+    expect(contract.body).toMatchObject({
+      components: {
+        schemas: {
+          HealthResponseDto: {
+            properties: {
+              status: { type: "string" },
+              version: { type: "string" },
+            },
+            required: ["status", "version"],
+          },
         },
       },
-      required: ["status", "version"],
     });
   });
 });
