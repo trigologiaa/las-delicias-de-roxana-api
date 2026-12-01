@@ -35,7 +35,8 @@ Para ejecutar la versión compilada: `pnpm build && pnpm start`.
 | ---------------------------------------------- | -------------------------------------------------- |
 | `./scripts/verify.sh`                          | Verificación completa                              |
 | `./scripts/verify.sh fast`                     | Lint, tipos, arquitectura y tests unitarios        |
-| `pnpm lint` / `pnpm lint:fix`                  | Biome: revisar / corregir                          |
+| `pnpm lint` / `pnpm lint:fix`                  | Biome y ESLint: revisar / corregir                 |
+| `pnpm lint:biome` / `pnpm lint:eslint`         | Cada linter por separado                           |
 | `pnpm typecheck`                               | TypeScript sin emitir                              |
 | `pnpm arch:check`                              | Regla de dependencia hexagonal                     |
 | `pnpm test`                                    | Tests unitarios, de integración y e2e              |
@@ -45,6 +46,37 @@ Para ejecutar la versión compilada: `pnpm build && pnpm start`.
 | `pnpm build`                                   | Compila a `dist/`                                  |
 | `pnpm openapi:generate` / `pnpm openapi:check` | Genera / verifica `openapi.json`                   |
 | `pnpm migration:create` / `pnpm migration:up`  | Migraciones de MikroORM (necesitan `DATABASE_URL`) |
+
+## Calidad de código
+
+- **Biome** formateo y lintea todo el repositorio; **ESLint** agrega las reglas que usan tipos, las de NestJS, Vitest, unicorn y sonarjs. Las reglas apagadas están en `biome.json` y `eslint.config.mjs`.
+- Cualquier aviso hace fallar el lint.
+- `useImportType` y `consistent-type-imports` quedan apagadas: `import type` rompe la inyección de dependencias de NestJS.
+- `biome.json` lista una por una las reglas `nursery`. Al actualizar Biome (versión fijada) se tiene que revisar la lista.
+
+## Hooks de Git
+
+Se instalan solos con `pnpm install` (o con `pnpm exec lefthook install`).
+
+| Hook         | Qué hace                                                      |
+| ------------ | ------------------------------------------------------------- |
+| `pre-commit` | Biome y ESLint sobre los archivos staged; corrige y re-stagea |
+| `commit-msg` | commitlint                                                    |
+| `pre-push`   | `./scripts/verify.sh fast`                                    |
+
+No se usa `--no-verify`.
+
+## Mensajes de commit
+
+```text
+<tipo>(us-NN): <descripción en inglés, en imperativo>
+```
+
+- Tipos: `build`, `chore`, `ci`, `docs`, `feat`, `fix`, `perf`, `refactor`, `test`.
+- El scope es la user story, en minúscula y obligatorio.
+- Encabezado de hasta 72 caracteres, solo ASCII. Cuerpo y pie: líneas de hasta 100.
+
+Ejemplo: `chore(us-03): add biome and lefthook`
 
 ## Flujo de ramas
 
