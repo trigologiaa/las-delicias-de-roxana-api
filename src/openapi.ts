@@ -1,27 +1,30 @@
-import { readFile, writeFile } from "node:fs/promises";
-import { Logger } from "@nestjs/common";
+import process from "node:process";
+import { INestApplication, Logger } from "@nestjs/common";
 import { NestFactory } from "@nestjs/core";
 import { AppModule } from "./app.module";
-import { configureApp } from "./app-setup";
-import { buildOpenApiDocument } from "./openapi-document";
+import { AppSetup } from "./app-setup";
+import { OpenApiContract } from "./openapi-contract";
+import { OpenApiDocumentFactory } from "./openapi-document";
 
-const FILE = "openapi.json";
+const FILE: string = "openapi.json";
 const logger: Logger = new Logger("OpenAPI");
-const app = await NestFactory.create(AppModule, {
+const documentFactory: OpenApiDocumentFactory = new OpenApiDocumentFactory();
+// eslint-disable-next-line @typescript-eslint/no-unsafe-class-instance-assignment -- Nest types its options as a class, but expects a literal
+const app: INestApplication = await NestFactory.create(AppModule, {
   preview: true,
   logger: ["error"],
 });
-configureApp(app);
-const generated: string = `${JSON.stringify(buildOpenApiDocument(app), null, 2)}\n`;
+new AppSetup(documentFactory).apply(app);
+const contract: OpenApiContract = new OpenApiContract(
+  FILE,
+  `${JSON.stringify(documentFactory.create(app), undefined, 2)}\n`,
+);
 
 await app.close();
 
-if (process.argv.includes("--check")) {
-  const committed: string = await readFile(FILE, "utf8").catch(() => "");
-  if (committed !== generated) {
-    logger.error(`${FILE} is out of date. Run: pnpm openapi:generate`);
-    process.exitCode = 1;
-  }
-} else {
-  await writeFile(FILE, generated);
+if (!process.argv.includes("--check")) {
+  await contract.write();
+} else if (!(await contract.isUpToDate())) {
+  logger.error(`${FILE} is out of date. Run: pnpm openapi:generate`);
+  process.exitCode = 1;
 }

@@ -1,27 +1,27 @@
 import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { readAppVersion } from "../../../../src/shared/infrastructure/health/app-version";
+import { AppVersionReader } from "../../../../src/shared/infrastructure/health/app-version";
 
-describe("readAppVersion", (): void => {
+describe("AppVersionReader", (): void => {
   let directory: string;
 
   beforeEach(async (): Promise<void> => {
-    directory = await mkdtemp(join(tmpdir(), "app-version"));
+    directory = await mkdtemp(path.join(tmpdir(), "app-version-"));
   });
 
   afterEach(async (): Promise<void> => {
-    await rm(directory, {
-      recursive: true,
-    });
+    await rm(directory, { recursive: true });
   });
 
   it("returns the version declared in the given package.json", async (): Promise<void> => {
-    const file: string = join(directory, "package.json");
+    const file: string = path.join(directory, "package.json");
     await writeFile(file, JSON.stringify({ version: "9.8.7" }));
-    const version: string = readAppVersion(pathToFileURL(file));
+    const reader: AppVersionReader = new AppVersionReader(pathToFileURL(file));
+    const version: string = await reader.read();
+
     expect(version).toBe("9.8.7");
   });
 });

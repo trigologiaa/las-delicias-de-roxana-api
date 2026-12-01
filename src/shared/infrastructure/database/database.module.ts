@@ -1,8 +1,8 @@
 import { MikroOrmModule } from "@mikro-orm/nestjs";
-import { PostgreSqlDriver } from "@mikro-orm/postgresql";
+import { Options, PostgreSqlDriver } from "@mikro-orm/postgresql";
 import { Module } from "@nestjs/common";
 import { Env } from "../config/env";
-import { databaseOptions } from "./database.options";
+import { DatabaseOptionsFactory } from "./database.options";
 import { DatabaseConnectionCheck } from "./database-connection-check";
 
 @Module({
@@ -10,7 +10,8 @@ import { DatabaseConnectionCheck } from "./database-connection-check";
     MikroOrmModule.forRootAsync({
       driver: PostgreSqlDriver,
       inject: [Env],
-      useFactory: () => databaseOptions(process.env.DATABASE_URL),
+      useFactory: (env: Env): Options =>
+        new DatabaseOptionsFactory().create(env.databaseUrl),
     }),
   ],
   providers: [DatabaseConnectionCheck],

@@ -50,7 +50,7 @@ Para ejecutar la versión compilada: `pnpm build && pnpm start`.
 
 El código se promueve entre ramas en el siguiente orden:
 
-```
+```text
 main -> test -> prod
 ```
 

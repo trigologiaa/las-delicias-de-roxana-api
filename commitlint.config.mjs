@@ -1,4 +1,4 @@
-const USER_STORY = /^us-\d{2,}$/;
+const USER_STORY = /^us-\d{2,}$/u;
 const PRINTABLE_ASCII = /^[ -~]*$/u;
 const NOT_IMPERATIVE =
   /^(?:add|chang|configur|creat|delet|document|enforc|fix|implement|improv|introduc|mov|refactor|remov|renam|updat|us)(?:ed|ing|es)\b/iu;

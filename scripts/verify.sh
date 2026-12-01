@@ -21,7 +21,7 @@ if [ ! -d node_modules ] || [ -n "${CI:-}" ]; then
   pnpm install --frozen-lockfile
 fi
 
-step "Lint y formato (Biome)"
+step "Lint y formato (Biome + ESLint)"
 pnpm lint
 
 step "Tipos (tsc)"
@@ -50,3 +50,4 @@ if [ "$MODE" = "full" ]; then
 fi
 
 printf '\n\033[1;32m✔ verify (%s) OK\033[0m\n' "$MODE"
+

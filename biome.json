@@ -1,7 +1,12 @@
 {
   "$schema": "https://biomejs.dev/schemas/2.6.9/schema.json",
+  "assist": {
+    "actions": {
+      "preset": "recommended"
+    }
+  },
   "files": {
-    "includes": ["**", "!openapi.json", "!propio"]
+    "includes": ["**", "!openapi.json", "!pnpm-lock.yaml", "!propio"]
   },
   "formatter": {
     "indentStyle": "space",
@@ -15,12 +20,326 @@
       "unsafeParameterDecoratorsEnabled": true
     }
   },
+  "overrides": [
+    {
+      "includes": ["**"],
+      "linter": {
+        "rules": {
+          "complexity": {
+            "useLiteralKeys": "off"
+          },
+          "correctness": {
+            "noNodejsModules": "off",
+            "useImportExtensions": "off",
+            "useQwikValidLexicalScope": "off"
+          },
+          "style": {
+            "noInferrableTypes": "off",
+            "noTernary": "off",
+            "useConsistentMemberAccessibility": {
+              "level": "error",
+              "options": {
+                "accessibility": "explicit"
+              }
+            },
+            "useImportType": "off",
+            "useNamingConvention": {
+              "level": "error",
+              "options": {
+                "conventions": [
+                  {
+                    "selector": {
+                      "kind": "objectLiteralProperty"
+                    },
+                    "formats": ["camelCase", "PascalCase", "CONSTANT_CASE"]
+                  },
+                  {
+                    "selector": {
+                      "kind": "typeProperty"
+                    },
+                    "formats": ["camelCase", "CONSTANT_CASE"]
+                  }
+                ]
+              }
+            },
+            "useThisInClassMethods": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": [
+        "commitlint.config.mjs",
+        "eslint.config.mjs",
+        "vitest.config.ts",
+        "src/mikro-orm.config.ts",
+        "test/support/database.global-setup.ts"
+      ],
+      "linter": {
+        "rules": {
+          "style": {
+            "noDefaultExport": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["commitlint.config.mjs", "eslint.config.mjs"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noMagicNumbers": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": [
+        "src/shared/infrastructure/config/env.module.ts",
+        "src/mikro-orm.config.ts"
+      ],
+      "linter": {
+        "rules": {
+          "style": {
+            "noProcessEnv": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["test/**"],
+      "linter": {
+        "rules": {
+          "security": {
+            "noSecrets": "off"
+          },
+          "style": {
+            "noMagicNumbers": "off",
+            "noProcessEnv": "off"
+          },
+          "nursery": {
+            "noTestHooks": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": [".github/**/*.md"],
+      "linter": {
+        "rules": {
+          "nursery": {
+            "useTopLevelHeading": "off"
+          }
+        }
+      }
+    }
+  ],
   "linter": {
+    "domains": {
+      "project": "all",
+      "test": "all",
+      "types": "all"
+    },
     "rules": {
-      "preset": "recommended",
+      "a11y": "error",
+      "complexity": "error",
+      "correctness": "error",
+      "nursery": {
+        "noAccidentalBitwiseOperators": "error",
+        "noArgumentsCallerOrCallee": "error",
+        "noArrayDelete": "error",
+        "noArrayForEach": "error",
+        "noArrayMethodsOnArguments": "error",
+        "noArraySortForMinMax": "error",
+        "noAsyncPromiseFinally": "error",
+        "noAwaitInPromiseMethods": "error",
+        "noBaseToString": "error",
+        "noBooleanSortComparator": "error",
+        "noBufferConstructor": "error",
+        "noCanvasToImage": "error",
+        "noChainedComparison": "error",
+        "noConfusingArraySplice": "error",
+        "noConsoleSpaces": "error",
+        "noConstantComparisons": "error",
+        "noDanglingUnderscore": "error",
+        "noDisabledAttribute": "error",
+        "noDoubleComparison": "error",
+        "noDuplicateMapKeys": "error",
+        "noDuplicateTypeConstituents": "error",
+        "noDynamicDelete": "error",
+        "noDynamicRequire": "error",
+        "noEagerArrayMethodsInLoops": "error",
+        "noErasingOperation": "error",
+        "noExcessiveNestedBlocks": "error",
+        "noExcessiveSelectorComplexity": "error",
+        "noExcessiveStatementsPerFunction": "error",
+        "noExpectToHaveBeenCalledOnce": "error",
+        "noExtendNative": "error",
+        "noFloatingPromises": "error",
+        "noImmediateMutation": "error",
+        "noImpliedEval": "error",
+        "noInvalidFetchOptions": "error",
+        "noInvalidFileInputAccept": "error",
+        "noInvalidPropertyInitValue": "error",
+        "noInvalidRemoveEventListener": "error",
+        "noInvalidThis": "error",
+        "noJsRestrictedProperties": "error",
+        "noJsonUnsafeValues": "error",
+        "noLateCurrentTargetAccess": "error",
+        "noLateEventControl": "error",
+        "noMagicArrayFlatDepth": "error",
+        "noMapSpread": "error",
+        "noMeaninglessVoidOperator": "error",
+        "noMisleadingReturnType": "error",
+        "noMismatchedMapKey": "error",
+        "noMisplacedListElements": "error",
+        "noMissingThrow": "error",
+        "noMisusedPromises": "error",
+        "noMisusedSpread": "error",
+        "noNegatedArrayPredicate": "error",
+        "noNegationInEqualityCheck": "error",
+        "noNestedSwitch": "error",
+        "noNestedTemplateLiterals": "error",
+        "noNewArray": "error",
+        "noNewRequire": "error",
+        "noNull": "error",
+        "noNumberArgumentOutOfRange": "error",
+        "noObjectConstructor": "error",
+        "noObjectLiteralComparison": "error",
+        "noObsoleteAttributes": "error",
+        "noObsoleteTags": "error",
+        "noOctal": "error",
+        "noPathConcat": "error",
+        "noProcessExit": "error",
+        "noPromiseExecutorReturn": "error",
+        "noPseudoElementInFunctionalPseudoClass": "error",
+        "noRedundantTypeConstituents": "error",
+        "noRestrictedDependencies": "error",
+        "noReturnArrayPush": "error",
+        "noReturnInFinally": "error",
+        "noReturnInTest": "error",
+        "noSelfImport": "error",
+        "noSharedBranchCode": "error",
+        "noShortTimeValues": "error",
+        "noSinglePromiseInPromiseMethods": "error",
+        "noSubtractionComparison": "error",
+        "noSyncMethods": "error",
+        "noTestGlobals": "error",
+        "noTestHooks": "error",
+        "noThisOutsideOfClass": "error",
+        "noTripleSlashReference": "error",
+        "noUndeclaredClasses": "error",
+        "noUndeclaredCustomProperties": "error",
+        "noUninvokedArrayCallback": "error",
+        "noUnmodifiedLoopCondition": "error",
+        "noUnnecessaryStringTrim": "error",
+        "noUnreadableForOfExpression": "error",
+        "noUnreadableIife": "error",
+        "noUnresolvedDefaultImport": "error",
+        "noUnsafeIframeSandbox": "error",
+        "noUnsafePlusOperands": "error",
+        "noUnsafeReturn": "error",
+        "noUnsafeSqliteInterpolation": "error",
+        "noUnsafeTypeAssertion": "error",
+        "noUnsafeUnaryMinus": "error",
+        "noUnusedClasses": "error",
+        "noUselessAssignment": "error",
+        "noUselessAwait": "error",
+        "noUselessBind": "error",
+        "noUselessCall": "error",
+        "noUselessDateGetTime": "error",
+        "noUselessDefaultAssignment": "error",
+        "noUselessFallbackInSpread": "error",
+        "noUselessLengthCheck": "error",
+        "noUselessNestedTernary": "error",
+        "noUselessParameterPropertyAssignment": "error",
+        "noUselessQualifier": "error",
+        "noUselessRecursion": "error",
+        "noUselessSetConstruction": "error",
+        "noUselessSplice": "error",
+        "noUselessSpread": "error",
+        "noUselessTypeAssertion": "error",
+        "noUselessTypeConversion": "error",
+        "noXorAsExponentiation": "error",
+        "noYamlBooleanKeys": "error",
+        "noYamlEmptyMapKeys": "error",
+        "noYamlEmptyMapValues": "error",
+        "noYamlEmptySequenceEntries": "error",
+        "noZeroFractions": "error",
+        "noZeroLengthUnit": "error",
+        "useAccessorPairs": "error",
+        "useAtomicUpdates": "error",
+        "useAwaitThenable": "error",
+        "useBetterDomTraversing": "error",
+        "useBigintLiterals": "error",
+        "useBiomeKindSets": "error",
+        "useBiomeTopLevelTypes": "error",
+        "useBlockStatementOverIife": "error",
+        "useCalledWith": "error",
+        "useCapitalizedConstructors": "error",
+        "useCatchErrorName": "error",
+        "useConsistentBlockLang": "error",
+        "useConsistentBooleanName": "error",
+        "useConsistentFunctionStyle": "error",
+        "useConsistentHeadingLevel": "error",
+        "useConsistentIndexedObjectStyle": "error",
+        "useConsistentJsonFileRead": "error",
+        "useConsistentObjectKeys": "error",
+        "useConsistentTupleLabels": "error",
+        "useConsistentUnicodeBom": "error",
+        "useControlLabel": "error",
+        "useDisposables": "error",
+        "useEarlyContinue": "error",
+        "useExhaustiveSwitchCases": "error",
+        "useExpectEqualityMatcher": "error",
+        "useExpectToContain": "error",
+        "useExpectToHaveBeenCalled": "error",
+        "useExpectToHaveBeenCalledTimes": "error",
+        "useExpectToHaveLength": "error",
+        "useExpectToStrictEqual": "error",
+        "useExplicitReturnType": "error",
+        "useExplicitType": "error",
+        "useFencedCodeLanguage": "error",
+        "useFlatMathMinMax": "error",
+        "useGlobalRegexInMatchAll": "error",
+        "useGlobalRegexInReplaceAll": "error",
+        "useIncludes": "error",
+        "useIteratorZip": "error",
+        "useMatchingFunctionName": "error",
+        "useMathAbs": "error",
+        "useMathTrunc": "error",
+        "useModernMathApis": "error",
+        "useNamedFunction": "error",
+        "useNullishCoalescing": "error",
+        "useObjectFromEntries": "error",
+        "usePackageJsonEngines": "error",
+        "usePackageJsonValidCpu": "error",
+        "usePackageJsonValidEngines": "error",
+        "usePackageJsonValidLicense": "error",
+        "usePromiseRejectErrors": "error",
+        "useRegexpExec": "error",
+        "useSetSize": "error",
+        "useSimplifiedBooleanReturn": "error",
+        "useSingleTopLevelHeading": "error",
+        "useSpyOn": "error",
+        "useStrictBooleanExpressions": "error",
+        "useStringStartsEndsWith": "error",
+        "useTopLevelDescribe": "error",
+        "useTopLevelHeading": "error",
+        "useTopLevelRequire": "error",
+        "useUnaryMinus": "error",
+        "useValidCharacterComparison": "error",
+        "useValidNamespaceImports": "error",
+        "useValidTestTitle": "error",
+        "useWhileLoopCondition": "error"
+      },
+      "performance": "error",
+      "preset": "all",
+      "security": "error",
       "style": {
         "useImportType": "off"
-      }
+      },
+      "suspicious": "error"
     }
   },
   "vcs": {
