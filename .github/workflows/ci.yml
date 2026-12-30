@@ -5,7 +5,7 @@ concurrency:
 jobs:
   check:
     env:
-      DATABASE_URL: postgres://postgres:postgres@localhost:5432/las_delicias_de_roxana_test
+      DATABASE_URL: postgres://postgres:postgres@localhost:5434/las_delicias_de_roxana_test
     name: check
     runs-on: ubuntu-latest
     services:
@@ -21,19 +21,20 @@ jobs:
           --health-timeout 3s
           --health-retries 20
         ports:
-          - 5432:5432
+          - 5434:5432
     steps:
-      - name: Commit messages (Conventional Commits)
-        shell: bash
-        run: |
-          if [ "${{ github.event_name }}" = "pull_request" ]; then
-            from="${{ github.event.pull_request.base.sha }}"
-            to="${{ github.event.pull_request.head.sha }}"
-          else
-            from="${{ github.event.before }}"
-            to="${{ github.sha }}"
-          fi
-          pnpm exec commitlint --from "$from" --to "$to" --verbose
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+
       - name: PR title (Conventional Commits)
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -56,16 +57,21 @@ jobs:
             perf
             refactor
             test
+
       - name: Verify
         run: ./scripts/verify.sh
-      - uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
-      - uses: actions/setup-node@v7
-        with:
-          node-version-file: .nvmrc
-          cache: pnpm
-          cache-dependency-path: pnpm-lock.yaml
+
+      - name: Commit messages (Conventional Commits)
+        shell: bash
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            from="${{ github.event.pull_request.base.sha }}"
+            to="${{ github.event.pull_request.head.sha }}"
+          else
+            from="${{ github.event.before }}"
+            to="${{ github.sha }}"
+          fi
+          pnpm exec commitlint --from "$from" --to "$to" --verbose
     timeout-minutes: 15
 on:
   pull_request:
