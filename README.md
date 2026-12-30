@@ -110,6 +110,13 @@ main -> test -> prod
 
 ### Integración continua (CI)
 
-El check de CI (`check`) va a ser obligatorio en las tres ramas, pero **se
-activa cuando exista el CI**. Mientras no exista el job `check`, las reglas de
-ramas no lo exigen.
+El workflow `.github/workflows/ci.yml` corre `./scripts/verify.sh` en cada push
+a `main` y en cada PR a `main`, `test` y `prod`. Usa Postgres como servicio para
+integración/e2e y valida los mensajes de commit con
+`amann/action-semantic-pull-request`.
+
+- El job `check` es obligatorio para mergear PRs a `test` y `prod`.
+- El título del PR sigue el mismo formato que los commits:
+  `<tipo>(us-NN): <descripción en inglés, en imperativo>`.
+- Un pipeline rojo se tiene que arreglar antes de seguir si indica una falla del
+  código.
