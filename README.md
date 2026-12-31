@@ -116,7 +116,7 @@ integración/e2e y valida los mensajes de commit con
 `amann/action-semantic-pull-request`.
 
 - El job `check` es obligatorio para mergear PRs a `test` y `prod`.
-- El título del PR sigue el mismo formato que los commits:
+- Los mensajes de commit siguen el formato:
   `<tipo>(us-NN): <descripción en inglés, en imperativo>`.
 - Un pipeline rojo se tiene que arreglar antes de seguir si indica una falla del
   código.

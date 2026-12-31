@@ -1,9 +1,9 @@
 # US-NN: título de la user story
 
 <!--
-Reemplazá el título del PR por uno que siga Conventional Commits, con el
-scope de la user story que resuelve el PR.
-Ejemplo: chore(us-04): add GitHub Actions CI
+Reemplazá este título por el de la user story que resuelve el PR, con el
+mismo texto del issue.
+Ejemplo: US-03: Biome, Lefthook y commitlint en la API.
 -->
 
 ## Qué cambia
