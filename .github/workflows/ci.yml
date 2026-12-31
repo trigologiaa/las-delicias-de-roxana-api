@@ -1,0 +1,59 @@
+name: CI
+concurrency:
+  cancel-in-progress: true
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+jobs:
+  check:
+    env:
+      DATABASE_URL: postgres://postgres:postgres@localhost:5434/las_delicias_de_roxana_test
+    name: check
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: las_delicias_de_roxana_test
+        image: postgres:18-alpine
+        options: >-
+          --health-cmd "pg_isready -U postgres -d las_delicias_de_roxana_test"
+          --health-interval 2s
+          --health-timeout 3s
+          --health-retries 20
+        ports:
+          - 5434:5432
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+
+      - name: Verify
+        run: ./scripts/verify.sh
+
+      - name: Commit messages (Conventional Commits)
+        shell: bash
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            from="${{ github.event.pull_request.base.sha }}"
+            to="${{ github.event.pull_request.head.sha }}"
+          else
+            from="${{ github.event.before }}"
+            to="${{ github.sha }}"
+          fi
+          pnpm exec commitlint --from "$from" --to "$to" --verbose
+    timeout-minutes: 15
+on:
+  pull_request:
+    branches: [main, test, prod]
+  push:
+    branches: [main]
+permissions:
+  pull-requests: read
